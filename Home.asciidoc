@@ -37,20 +37,24 @@ DEX -> Dalvik Executable, the format used by apks.
 Mobile is a field with two winners.
 
 Apple makes money from hardware
+
 - They use software to sell the premium hardware
 - Their integration between hardware and software is excellent
 
 Google makes money from services
+
 - They want their services everywhere
 - This means low-cost devices are helpful
 
 Both companies have achieved their goals
+
 - Apple dominates the high end market (where the money is)
 - Google is everywhere
 
 Market share statistics are correlated to income levels.
 
 Toolkits for generating Android and iOS apps
+
 - Apache Cordova (used to be PhoneGap)
 - Ionic
 - Titanium (Appcelerator)
@@ -60,6 +64,7 @@ Toolkits for generating Android and iOS apps
 - Kotlin Native
 
 Kotlin is a programming language based on Java that runs on the JVM
+
 - At Google I/O in 2016 they announced it was an officially supported language for Android
 - Created and managed by JetBrains (that makes both IntelliJ IDEA and the Android Studio IDE)
 - Statically typed, null safe, small, optimized for small environments
@@ -69,26 +74,28 @@ Kotlin is a programming language based on Java that runs on the JVM
 - "Kotlin in Action" (Manning): 
 https://www.safaribooksonline.com/library/view/kotlin-in-action/9781617293290/
 
-FYI: Presentation Assistant is a plugin for IntelliJ IDEA (and Android Studio) that shows the Windows/Linux keyboard shortcuts whenever a corresponding shortcut is done using the OSX 10+ system.
-
 *i18n* -> internationalization (because there are 18 letters between the _i_ and _n_ in the word internationalization)
+
 - Uses "resource bundles" for individual "locales"
 -- Locale → country/language/variant
 - Also for error messages
 
-HAXM -> Hardware Accelerated Execution Manager
+_HAXM_ -> Hardware Accelerated Execution Manager
+
 - uses virtualization to speed up the emulator
 
 `gravity` -> moves the contents of a widget
 `layout_gravity` -> moves the widget relative to its parent container
 
 _Retrofit_ -> API for accessing RESTful web servicesm located at http://square.github.io/retrofit/
+
 - Can be used both synchronously and async
 - Based on a networking library called OkHttp
 
 _Dagger 2_ -> dependency injection (similar to Spring framework), located at http://square.github.io/dagger/
 
 Testing:
+
 - Espresso: https://developer.android.com/training/testing/espresso/index.html
 
 Room ORM:
