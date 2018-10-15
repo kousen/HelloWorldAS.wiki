@@ -1,4 +1,5 @@
 == Basic Android Development
+
 Safari Books Online, https://www.safaribooksonline.com/ 
 
 Ken Kousen +
@@ -94,7 +95,8 @@ Room ORM:
 https://developer.android.com/topic/libraries/architecture/room.html
 
 
-== References:
+== References
+
 - *Head First Android Development*, 2nd edition, Dawn and Dave Griffiths, O'Reilly Media
 https://www.safaribooksonline.com/library/view/head-first-android/9781491974049/ 
 
