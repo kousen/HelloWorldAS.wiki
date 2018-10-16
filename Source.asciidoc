@@ -1,6 +1,6 @@
 :source-highlighter: highlightjs
 
-== End of Day 1
+== Our Hello, Safari app
 
 .MainActivity.java
 [source,java]
@@ -59,6 +59,28 @@ public class MainActivity extends AppCompatActivity {
         intent.putExtra("user", name);
         startActivity(intent);
     }
+    
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.say_hello:
+                sayHello(null);
+                return true;
+            case R.id.about:
+                Toast.makeText(this, "A simple Hello, World app", Toast.LENGTH_LONG).show();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+
 
     @Override
     protected void onPause() {
@@ -115,11 +137,33 @@ public class WelcomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_welcome);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         Intent intent = getIntent();
         String name = intent.getStringExtra("user");
 
         TextView welcomeView = findViewById(R.id.welcomeText);
         welcomeView.setText(String.format("Hello, %s!", name));
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.welcome, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.about:
+                Toast.makeText(this, "A simple Hello, World app", Toast.LENGTH_LONG).show();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
     }
 }
 
@@ -222,9 +266,38 @@ public class WelcomeActivity extends AppCompatActivity {
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".WelcomeActivity" />
+        <activity android:name=".WelcomeActivity"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>
+----
+
+.main.xml (in `src/main/res/menu`)
+[source,xml]
+----
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/say_hello"
+        android:title="@string/say_hello"
+        android:icon="@android:drawable/ic_media_play"
+        app:showAsAction="ifRoom|withText" />
+    <item android:id="@+id/about"
+        android:title="@string/about_app"
+        app:showAsAction="never" />
+</menu>
+----
+
+.welcome.xml (in `src/main/res/menu`)
+[source,xml]
+----
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/about"
+        android:title="@string/about_app"
+        app:showAsAction="never" />
+</menu>
 ----
 
