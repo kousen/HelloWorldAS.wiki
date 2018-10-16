@@ -56,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
         textView.setText(String.format("Hello, %s!", name));
 
         Intent intent = new Intent(this, WelcomeActivity.class);
-        intent.putExtra("user", name);
+        intent.putExtra(Intent.EXTRA_TEXT, name);
         startActivity(intent);
     }
     
@@ -142,11 +142,37 @@ public class WelcomeActivity extends AppCompatActivity {
         }
 
         Intent intent = getIntent();
-        String name = intent.getStringExtra("user");
+        String name = intent.getStringExtra(Intent.EXTRA_TEXT);
 
         TextView welcomeView = findViewById(R.id.welcomeText);
         welcomeView.setText(String.format("Hello, %s!", name));
     }
+    
+    // Send message via implicit intent
+    public void shareMessage(String message) {
+        // Create the text message with a string
+        Intent sendIntent = new Intent();
+        sendIntent.setAction(Intent.ACTION_SEND);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, message);
+        sendIntent.setType("text/plain");
+
+        // Verify that the intent will resolve to an activity
+        if (sendIntent.resolveActivity(getPackageManager()) != null) {
+            startActivity(sendIntent);
+        }
+    }
+
+    // Open web site via implicit intent    
+    private void viewSite() {
+        Intent intent = new Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://www.safaribooksonline.com"));
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
+
+    }
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
